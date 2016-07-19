@@ -15,6 +15,7 @@ class Plugin:
 
     def action(self, command, statement, sam):
         messages = ["It's 42, you idiot.",
-                    "It's 42. How many times do I have to tell you?"]
+                    "It's 42. How many times do I have to tell you?",
+                    "The oposite of death!"]
         message = random.choice(messages)
         sam_print(sam, message)
