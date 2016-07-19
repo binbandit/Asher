@@ -1,9 +1,13 @@
 from .conversation import Statement
 from time import sleep
 from os import system
+import random
+import re
 
 IS_COMMAND = True
 NOT_COMMAND = False
+
+
 
 class Command:
     """
@@ -35,7 +39,7 @@ class Command:
             return IS_COMMAND
         elif statement == 'tell me a joke':
             sam_print('Why did hitler kill himself?')
-            sleep (3)
+            sleep (1.1)
             sam_print('He saw his gas bill!')
             return IS_COMMAND
         elif statement == 'on':
@@ -59,5 +63,12 @@ class Command:
             sam_print('Should be done. Feel free t test out my new knollege base.')
             sleep (0.2)
             sam_print('If i was updated...')
+            return IS_COMMAND
+        elif statement == 'life':
+            messages = ["It's 42, you idiot.",
+                        "It's 42. How many times do I have to tell you?"]
+
+            message = random.choice(messages)
+            sam_print(message)
             return IS_COMMAND
         return NOT_COMMAND
